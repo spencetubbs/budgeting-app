@@ -1,0 +1,37 @@
+services:
+  local_app_db:
+    image: postgres:17.6
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_USER: local_app_node
+      POSTGRES_PASSWORD: local
+      POSTGRES_DB: local_app
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data/pgdata
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d local_app -U local_app_node"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  flyway:
+    container_name: local_app_db_migration
+    image: flyway/flyway:11.11.1
+    command: -schemas=public -connectRetries=60 -cleanOnValidationError=false migrate # Change to true to clear db when changing an existing migration.
+    volumes:
+      - ./db/flyway:/flyway/sql
+    environment:
+      FLYWAY_URL: "jdbc:postgresql://local_app_db:5432/local_app"
+      FLYWAY_USER: local_app_node
+      FLYWAY_PASSWORD: local
+      FLYWAY_CONNECT_RETRIES: 3
+      FLYWAY_CLEAN_ON_VALIDATION_ERROR: "false"
+      FLYWAY_CLEAN_DISABLED: "false"
+    depends_on:
+      local_app_db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
