@@ -6,7 +6,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TypeOrmLogger } from './logging/typeorm.logger';
 import { join } from 'path';
 import { HealthzModule } from './healthz/healthz.module';
-import { TestModule } from './test/test.module';
+import { CategoryModule } from './category/category.module';
+import { TransactionModule } from './transaction/transaction.module';
 
 @Module({
   imports: [
@@ -29,13 +30,13 @@ import { TestModule } from './test/test.module';
           ? 'advanced-console'
           : new TypeOrmLogger(true),
       ssl:
-        process.env.APP_ENVIRONMENT === 'local' ||
-        process.env.APP_ENVIRONMENT === 'localhost'
+        process.env.APP_ENVIRONMENT !== 'local' ||
+        process.env.DB_HOST !== 'localhost'
           ? true
           : undefined,
       extra:
-        process.env.APP_ENVIRONMENT === 'local' ||
-        process.env.APP_ENVIRONMENT === 'localhost'
+        process.env.APP_ENVIRONMENT !== 'local' ||
+        process.env.DB_HOST !== 'localhost'
           ? {
               ssl: {
                 rejectUnauthorized: false,
@@ -44,7 +45,8 @@ import { TestModule } from './test/test.module';
           : undefined,
     }),
     HealthzModule,
-    TestModule,
+    CategoryModule,
+    TransactionModule,
   ],
   controllers: [],
   providers: [],
@@ -57,16 +59,16 @@ export class AppModule implements OnModuleInit {
       this.logger.error('DB_HOST not set');
     }
     if (!process.env.DB_PORT) {
-      this.logger.error('DB_HOST not set');
+      this.logger.error('DB_PORT not set');
     }
     if (!process.env.DB_USER) {
-      this.logger.error('DB_HOST not set');
+      this.logger.error('DB_USER not set');
     }
     if (!process.env.DB_PASSWORD) {
-      this.logger.error('DB_HOST not set');
+      this.logger.error('DB_PASSWORD not set');
     }
     if (!process.env.DB_NAME) {
-      this.logger.error('DB_HOST not set');
+      this.logger.error('DB_NAME not set');
     }
   }
 }

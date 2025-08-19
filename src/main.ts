@@ -20,6 +20,8 @@ async function bootstrap() {
     .setVersion(process.env.APP_VERSION_NUMBER ?? '0.0.0')
     .addBearerAuth()
     .addTag('Health')
+    .addTag('Category')
+    .addTag('Transaction')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
