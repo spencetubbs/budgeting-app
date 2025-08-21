@@ -19,6 +19,10 @@ export class CategoryService {
   // }
 
   async getAllCategories() {
-    return this.categoryRepository.find();
+    return this.categoryRepository.find({
+      order: {
+        name: 'ASC',
+      },
+    });
   }
 }

@@ -1,0 +1,11 @@
+APP_ENVIRONMENT=local
+APP_VERSION_NUMBER=1.0.1
+APP_COMMIT=initial
+LOG_LEVEL=debug
+
+# Database
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=local_app_node
+DB_PASSWORD=local
+DB_NAME=local_app
